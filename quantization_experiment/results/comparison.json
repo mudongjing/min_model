@@ -1,0 +1,29 @@
+{
+  "fp16": {
+    "total": 200,
+    "json_valid_rate": 1.0,
+    "schema_accuracy": 1.0,
+    "strict_exact_match": 0.985,
+    "normalized_exact_match": 0.985,
+    "field_accuracy": 0.99625,
+    "agreement_with_fp16": 1.0
+  },
+  "q8_0": {
+    "total": 200,
+    "json_valid_rate": 1.0,
+    "schema_accuracy": 1.0,
+    "strict_exact_match": 0.985,
+    "normalized_exact_match": 0.985,
+    "field_accuracy": 0.99625,
+    "agreement_with_fp16": 1.0
+  },
+  "q4_k_m": {
+    "total": 200,
+    "json_valid_rate": 1.0,
+    "schema_accuracy": 1.0,
+    "strict_exact_match": 0.985,
+    "normalized_exact_match": 0.985,
+    "field_accuracy": 0.99625,
+    "agreement_with_fp16": 0.99
+  }
+}

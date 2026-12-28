@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: auto-init
+        name: Auto Generate __init__.py
+        entry: .venv/bin/python auto_init.py
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: pipreqs
+        name: Generate requirements.txt
+        entry: .venv/bin/pipreqs ./ --encoding=utf-8 --force
+        language: system
+        types: [python]
+        pass_filenames: false

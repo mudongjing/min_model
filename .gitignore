@@ -18,3 +18,5 @@ ENV/
 
 #测试数据
 data/
+outputs/
+checkpoints/

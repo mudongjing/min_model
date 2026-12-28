@@ -15,11 +15,12 @@ class MiniTransformer(nn.Module):
         intermediate_size=1024,
         max_seq_len=256,
         dropout=0.0,
+        attention_backend="sdpa",
     ):
         super().__init__()
 
         self.embedding = TokenEmbedding(vocab_size, hidden_size)
-
+        self.attention_backend = attention_backend
         self.layers = nn.ModuleList(
             [
                 TransformerBlock(
@@ -28,6 +29,7 @@ class MiniTransformer(nn.Module):
                     intermediate_size=intermediate_size,
                     max_seq_len=max_seq_len,
                     dropout=dropout,
+                    attention_backend=attention_backend,
                 )
                 for _ in range(num_layers)
             ]

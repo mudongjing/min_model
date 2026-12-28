@@ -1,19 +1,29 @@
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 from .attention import ScaledDotProductAttention
 from .rope import RoPE
 
 
 class MultiHeadAttention(nn.Module):
-    def __init__(self, hidden_size=256, num_heads=4, max_seq_len=256, dropout=0.0):
+    def __init__(
+        self,
+        hidden_size=256,
+        num_heads=4,
+        max_seq_len=256,
+        dropout=0.0,
+        attention_backend="eager",
+    ):
         super().__init__()
 
         assert hidden_size % num_heads == 0
+        assert attention_backend in ("eager", "sdpa")
 
         self.hidden_size = hidden_size
         self.num_heads = num_heads
         self.head_dim = hidden_size // num_heads
+        self.attention_backend = attention_backend
 
         # Q、K、V 投影
         self.q_proj = nn.Linear(hidden_size, hidden_size)
@@ -56,7 +66,17 @@ class MultiHeadAttention(nn.Module):
         q, k = self.rope(q, k)
 
         # 计算多头 Attention
-        output, weights = self.attention(q, k, v)
+        if self.attention_backend == "eager":
+            output, weights = self.attention(q, k, v)
+        else:
+            output = F.scaled_dot_product_attention(
+                q,
+                k,
+                v,
+                is_causal=True,
+                dropout_p=(self.attention.dropout if self.training else 0.0),
+            )
+            weights = None
 
         # 合并多个 Head
         output = self.merge_heads(output)

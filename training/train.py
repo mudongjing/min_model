@@ -5,15 +5,15 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader
 from transformers import get_cosine_schedule_with_warmup
 
-from config import BATCH_SIZE, GRAD_ACCUM_STEPS
+from config import BATCH_SIZE, EMBEDDING_DATA_PATH, GRAD_ACCUM_STEPS, SEQ_LEN
 from model.mini_transformer import MiniTransformer
 from training.dataset import LanguageDataset
 
 # 配置
-DATA_PATH = "./data/processed/tokens.pt"
+# DATA_PATH = "./data/processed/tokens.pt"
 SAVE_PATH = "./checkpoints/mini_transformer.pt"
 
-SEQ_LEN = 256
+# SEQ_LEN = 256
 # BATCH_SIZE = 16
 EPOCHS = 10
 LEARNING_RATE = 3e-4
@@ -21,7 +21,7 @@ LEARNING_RATE = 3e-4
 device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 
 # 加载数据
-data = torch.load(DATA_PATH, map_location="cpu", weights_only=True)
+data = torch.load(EMBEDDING_DATA_PATH, map_location="cpu", weights_only=True)
 
 train_dataset = LanguageDataset(data["train"], SEQ_LEN)
 val_dataset = LanguageDataset(data["val"], SEQ_LEN)

@@ -11,18 +11,16 @@ class RoPE(nn.Module):
         # 计算每组二维向量对应的旋转频率
         inv_freq = 1.0 / (base ** (torch.arange(0, head_dim, 2).float() / head_dim))
 
-        # 计算所有位置的旋转角度
-        positions = torch.arange(max_seq_len).float()
-        angles = torch.outer(positions, inv_freq)
-
-        self.register_buffer("cos", angles.cos())
-        self.register_buffer("sin", angles.sin())
+        self.register_buffer("inv_freq", inv_freq, persistent=False)
 
     def forward(self, q, k):
         seq_len = q.shape[-2]
 
-        cos = self.cos[:seq_len].to(q.dtype)[None, None, :, :]
-        sin = self.sin[:seq_len].to(q.dtype)[None, None, :, :]
+        positions = torch.arange(seq_len, device=q.device, dtype=torch.float32)
+        angles = torch.outer(positions, self.inv_freq)
+
+        cos = angles.cos().to(q.dtype)[None, None, :, :]
+        sin = angles.sin().to(q.dtype)[None, None, :, :]
 
         def rotate(x):
             # 将相邻维度组成二维向量

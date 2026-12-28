@@ -1,5 +1,12 @@
 DATA_PATH = "./data/raw/train.txt"
 TEST_PATH = "./data/raw/test.txt"
+MODEL_NAME = "Qwen/Qwen2.5-0.5B"
 TRAIN_USED_RATIO = 0.8
 BATCH_SIZE = 4
 GRAD_ACCUM_STEPS = 4
+ATTENTION_BACKEND = "sdpa"
+SEQ_LEN = 256
+EMBEDDING_DATA_PATH = "./data/processed/tokens.pt"
+SFT_EXTRACT_TRAIN_PATH = "./data/sft_extract/extract_company_train.jsonl"
+SFT_EXTRACT_VAL_PATH = "./data/sft_extract/extract_company_val.jsonl"
+SFT_EXTRACT_TEST_PATH = "./data/sft_extract/extract_company_test.jsonl"
